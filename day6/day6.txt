@@ -1,0 +1,182 @@
+3. Accessibility: The scope Attribute
+The main purpose of the scope attribute is to improve Accessibility, specifically for Screen Readers.
+A screen reader reads HTML code linearly (left to right, top to bottom). Without scope, when a screen reader hits a cell containing the number "50", it just reads "50."
+The user has no idea if that "50" refers to:
+$50 (Price)
+50% (Discount)
+50 Units (Quantity)
+Age 50 (Demographics)
+How to use Scope
+scope="col" (Column): Used on <th> elements to define a header for a vertical column.
+scope="row" (Row): Used on <th> elements when the first cell of a row acts as a label for that row (e.g., a specific name or time slot).
+4. Comprehensive Example
+This example demonstrates a fully accessible table using <caption>, semantic sections (<thead>, <tbody>, <tfoot>), and scope.
+HTML
+<table>
+  <caption>
+    Front-end web developer course 2021
+  </caption>
+  
+  <thead>
+    <tr>
+      <th scope="col">Person</th>
+      <th scope="col">Most interest in</th>
+      <th scope="col">Age</th>
+    </tr>
+  </thead>
+  
+  <tbody>
+    <tr>
+      <th scope="row">Chris</th>
+      <td>HTML tables</td>
+      <td>22</td>
+    </tr>
+    <tr>
+      <th scope="row">Dennis</th>
+      <td>Web accessibility</td>
+      <td>45</td>
+    </tr>
+    <tr>
+      <th scope="row">Sarah</th>
+      <td>JavaScript frameworks</td>
+      <td>29</td>
+    </tr>
+    <tr>
+      <th scope="row">Karen</th>
+      <td>Web performance</td>
+      <td>36</td>
+    </tr>
+  </tbody>
+  
+  <tfoot>
+    <tr>
+      <th scope="row" colspan="2">Average age</th>
+      <td>33</td>
+    </tr>
+  </tfoot>
+</table>
+5. HTML Semantic Tags
+In the past, developers used generic tags like <div> for everything. Semantic tags were introduced in HTML5 to provide meaning to the browser and the developer. They clearly describe their content.
+Why use them?
+Accessibility: Screen readers use them to help visually impaired users navigate (e.g., jumping straight to the <nav> or <footer>).
+SEO (Search Engine Optimization): Search engines rank pages better when they understand the structure of your content.3
+Readability: It is much easier to read code that uses <article> than code that uses <div class="article">.
+Common Semantic Elements:
+
+
+Tag
+
+Description
+
+<header>
+
+Introductory content, usually a logo or title at the top of a page or section.
+
+<nav>
+
+A set of navigation links (menus).
+
+<main>
+
+The dominant content of the <body>. There should be only one per page.
+
+<section>
+
+A thematic grouping of content, typically with a heading.
+
+<article>
+
+Independent, self-contained content (e.g., a blog post or news story).
+
+<aside>
+
+Content related to the main content but separate (e.g., a sidebar or call-out box).
+
+<footer>
+
+Content at the bottom of a page (e.g., copyright, contact info).
+Code Example:
+HTML
+<header>
+  <h1>My Website</h1>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<main>
+  <article>
+    <h2>Understanding HTML</h2>
+    <p>This is a paragraph about semantic tags.</p>
+  </article>
+</main>
+
+<footer>
+  <p>&copy; 2024 Web Dev Corp</p>
+</footer>
+6. HTML Block vs. Inline Elements
+Every HTML element has a default display value depending on what type of element it is. The two most common display values are block and inline.Block-level Elements
+Behavior: Always start on a new line.
+Width: They take up the full width available (stretches out to the left and right as far as it can).
+Examples: <div>, <h1> through <h6>, <p>, <form>, <header>, <footer>, <section>.
+Inline Elements
+Behavior: Do not start on a new line. They flow along with the text content.
+Width: They only take up as much width as necessary (the width of the content inside them).
+Examples: <span>, <a> (links), <img>, <strong> (bold), <em> (italics).
+Note: You can change an element's behavior using CSS (e.g., making a list item inline to create a horizontal menu), but these are the HTML defaults.
+Visual Comparison:
+
+
+Feature
+
+Block Element (<div>, <p>)
+
+Inline Element (<span>, <a>)
+
+New Line
+
+Yes, forces a line break.
+
+No, sits next to other elements.
+
+Width
+
+100% of parent container.
+
+Only width of its content.
+
+Margins
+
+Respects top/bottom margins.
+
+Ignores top/bottom margins (mostly).
+
+7. HTML Media Tags (Audio & Video)
+Before HTML5, playing audio or video required external plugins like Flash. Now, HTML has native tags that work in all modern browsers.The <audio> Element
+Used to embed sound content.
+Key Attributes:
+controls: Adds play, pause, and volume buttons (essential for user interaction).4
+autoplay: Starts playing immediately (often blocked by browsers for UX reasons).
+loop: Replays the audio when it finishes.
+muted: Starts the audio with sound off.
+Code Example:
+HTML
+<audio controls>
+  <source src="music.mp3" type="audio/mpeg">
+  <source src="music.ogg" type="audio/ogg">
+  Your browser does not support the audio element.
+</audio>
+The <video> Element
+Used to embed video clips.
+Key Attributes:
+controls, autoplay, loop, muted: Same as audio.
+width / height: Sets the size of the video player.
+poster: An image URL shown while the video is downloading or before the user hits play (like a YouTube thumbnail).
+Code Example:
+HTML
+<video width="320" height="240" controls poster="thumbnail.jpg">
+  <source src="movie.mp4" type="video/mp4">
+  <source src="movie.webm" type="video/webm">
+  Your browser does not support the video tag.
+</video>

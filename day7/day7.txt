@@ -1,0 +1,52 @@
+1. HTML Text Formatting Tags
+HTML (HyperText Markup Language) relies heavily on text formatting tags to define how text is displayed.
+Formatting tags can be divided into two categories: Physical tags (visual appearance) and Logical/Semantic tags (meaning and structure). Modern web development prioritizes semantic tags for better accessibility and SEO.A. Semantic Tags (Meaning-Based)
+These tags describe the value of the text. Browsers style them by default, but screen readers use them to convey emphasis.
+
+<strong> Bold
+<em> Italic
+<mark> Yellow background
+<del> ~~Strikethrough~~
+<ins> Underlined
+<blockquote> Indented
+<q> "Quotes" added
+<abbr>  Dotted underline
+B. Physical Tags (Appearance-Based)
+These tags are purely for visual styling. While still valid, it is often better to use CSS for visual changes unless the tag has a specific meaning (like a scientific formula).
+
+
+<b> Bold
+<i> Italic
+<u>Underline</u>
+<sub> H<sub>2</sub>O
+<sup> E=mc<sup>2</sup>
+<small> Small text
+<pre> Monospace font auto apply
+Example Code
+HTML
+<p>This is <strong>very important</strong> text.</p>
+<p>The chemical formula for water is H<sub>2</sub>O.</p>
+<p>He said, <q>Hello World</q>.</p>
+2. HTML Attributes
+Attributes provide additional information about HTML elements. They are always specified in the opening tag and usually come in name/value pairs: name="value".A. The Core Attributes
+These attributes can be used on almost any HTML element.
+id: Specifies a unique id for an element (used by CSS and JavaScript).
+Example: <p id="intro">This is the intro.</p>
+class: Specifies one or more class names for an element (used to style groups of elements).
+Example: <p class="error-msg">An error occurred.</p>
+style: Used to add inline CSS styles (color, font, size, etc.).
+Example: <p style="color:red;">Red text.</p>
+title: Specifies extra information about an element (displayed as a tooltip when mouse hovers).
+Example: <p title="I am a tooltip">Hover over me.</p>
+B. Element-Specific Attributes
+Certain attributes are required or unique to specific tags.
+href (used with <a>): Specifies the URL of the link.
+<a href="https://www.google.com">Google</a&gt;
+src (used with <img>): Specifies the path to the image source.
+<img src="image.jpg">
+alt (used with <img>): Specifies alternative text if the image cannot be displayed (crucial for accessibility).
+<img src="dog.jpg" alt="A cute puppy">
+width and height: Specifies the size of images or iframes.
+<img src="logo.png" width="500" height="600">
+disabled: A boolean attribute used on input elements to disable interaction.
+<button disabled>Click Me</button>
